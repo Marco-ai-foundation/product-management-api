@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  # Base de données PostgreSQL
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: product_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # API FastAPI
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/product_db
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
